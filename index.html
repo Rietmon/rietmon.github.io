@@ -1,75 +1,485 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Ilya Sakhno - game developer, graphics programmer and systems engineer." />
-  <meta name="theme-color" content="#07110b" />
-  <title>Ilya Sakhno - Game Developer</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ilya Sakhno · Senior Unity Developer</title>
+  <meta name="description" content="Senior Unity developer in Gdańsk, Poland. Gameplay and client-server code for online games, performance work on low-end devices, and tools for game designers.">
+  <meta name="author" content="Ilya Sakhno">
+  <link rel="canonical" href="https://rietmon.github.io/">
+  <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rietmon.github.io/">
+  <meta property="og:title" content="Ilya Sakhno · Senior Unity Developer">
+  <meta property="og:description" content="Gameplay and client-server code for online games, performance work on low-end devices, and tools for game designers.">
+  <meta property="og:image" content="https://rietmon.github.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <style>
-    :root { --bg:#07110b; --panel:#0d1912; --line:#24452f; --text:#ddf7e4; --muted:#91aa99; --accent:#70e68b; }
-    * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
-    body { margin:0; color:var(--text); background:radial-gradient(circle at 70% 0,#173322 0,transparent 38%),var(--bg); font:16px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace; }
-    body:before { content:""; position:fixed; inset:0; pointer-events:none; opacity:.05; background:repeating-linear-gradient(0deg,#fff 0,#fff 1px,transparent 1px,transparent 4px); }
-    a { color:var(--accent); }
-    .wrap { width:min(1080px,calc(100% - 36px)); margin:auto; }
-    nav { position:sticky; top:0; z-index:5; border-bottom:1px solid var(--line); background:#07110be8; backdrop-filter:blur(14px); }
-    nav .wrap { display:flex; justify-content:space-between; align-items:center; min-height:64px; }
-    nav a { text-decoration:none; }
-    .brand { color:var(--text); font-weight:800; }
-    .links { display:flex; gap:20px; }
-    header { min-height:78vh; display:grid; place-items:center; padding:80px 0; }
-    .eyebrow,.prompt { color:var(--accent); }
-    h1 { margin:.1em 0; font-size:clamp(3rem,10vw,7.5rem); line-height:.95; letter-spacing:-.07em; }
-    h2 { font-size:clamp(1.8rem,5vw,3.2rem); margin:0 0 28px; }
-    .lead { max-width:790px; color:var(--muted); font-size:clamp(1.05rem,2vw,1.35rem); }
-    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:32px; }
-    .btn { display:inline-block; padding:12px 18px; border:1px solid var(--accent); text-decoration:none; color:var(--bg); background:var(--accent); font-weight:800; }
-    .btn.alt { color:var(--accent); background:transparent; }
-    section { padding:88px 0; border-top:1px solid var(--line); }
-    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
-    .card { padding:26px; border:1px solid var(--line); background:linear-gradient(145deg,#0e1c14,#09120d); box-shadow:0 20px 70px #0005; }
-    .card h3 { margin-top:0; font-size:1.45rem; }
-    .tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
-    .tag { padding:5px 9px; border:1px solid var(--line); color:var(--muted); font-size:.85rem; }
-    .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:26px 0; }
-    .stat { padding:18px; border-left:3px solid var(--accent); background:#0a150e; }
-    .stat strong { display:block; color:var(--accent); font-size:1.7rem; }
-    .stack { display:flex; flex-wrap:wrap; gap:10px; }
-    .stack span { padding:10px 13px; border:1px solid var(--line); background:var(--panel); }
-    footer { padding:42px 0 70px; color:var(--muted); }
-    @media (max-width:720px) { .grid,.stats { grid-template-columns:1fr; } .links { display:none; } header { min-height:70vh; } }
+    :root {
+      color-scheme: dark;
+      --bg: #0f1115;
+      --surface: #161920;
+      --surface-2: #1c2029;
+      --line: #262b36;
+      --text: #e9ebef;
+      --muted: #9aa1ad;
+      --faint: #6d7480;
+      --accent: #8fb3ff;
+      --accent-ink: #0f1115;
+      --radius: 14px;
+      --wrap: 1080px;
+      --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        color-scheme: light;
+        --bg: #f7f7f5;
+        --surface: #ffffff;
+        --surface-2: #f0f1f3;
+        --line: #e2e4e8;
+        --text: #16181d;
+        --muted: #555c68;
+        --faint: #7b818c;
+        --accent: #2f5bd3;
+        --accent-ink: #ffffff;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 var(--sans); }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    h1, h2, h3 { line-height: 1.15; margin: 0; letter-spacing: -0.015em; }
+    p { margin: 0; }
+    ul { margin: 0; padding: 0; }
+
+    .wrap { width: min(var(--wrap), calc(100% - 32px)); margin-inline: auto; }
+    .skip { position: absolute; left: -9999px; }
+    .skip:focus { left: 16px; top: 12px; z-index: 20; padding: 8px 12px; background: var(--surface); }
+
+    /* Navigation */
+    .nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: saturate(140%) blur(12px); -webkit-backdrop-filter: saturate(140%) blur(12px); border-bottom: 1px solid transparent; }
+    .nav.scrolled, .nav:focus-within { border-bottom-color: var(--line); }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; }
+    .nav .name { color: var(--text); font-weight: 650; text-decoration: none; white-space: nowrap; }
+    .nav ul { display: flex; gap: 4px; list-style: none; }
+    .nav ul a { display: block; padding: 6px 10px; border-radius: 8px; color: var(--muted); font-size: 15px; text-decoration: none; }
+    .nav ul a:hover { color: var(--text); background: var(--surface-2); }
+
+    /* Hero */
+    .hero { padding: 88px 0 24px; }
+    .eyebrow { font: 500 13px/1.4 var(--mono); color: var(--muted); letter-spacing: 0.02em; }
+    .hero h1 { margin-top: 14px; font-size: clamp(2.6rem, 7vw, 4.4rem); font-weight: 720; }
+    .hero .lead { margin-top: 22px; max-width: 720px; font-size: clamp(1.1rem, 2.2vw, 1.32rem); line-height: 1.55; color: var(--text); }
+    .hero .note { margin-top: 14px; max-width: 720px; color: var(--muted); }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 18px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-weight: 600; font-size: 15px; text-decoration: none; }
+    .btn:hover { border-color: var(--faint); text-decoration: none; }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    .btn.primary:hover { filter: brightness(1.06); }
+    .btn svg { width: 18px; height: 18px; flex: none; }
+
+    .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin-top: 56px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+    .fact { padding: 20px 22px; background: var(--surface); }
+    .fact dt, .fact dd { margin: 0; }
+    .fact strong { display: block; font-size: clamp(1.35rem, 2.6vw, 1.7rem); font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+    .fact span { display: block; margin-top: 4px; color: var(--muted); font-size: 14px; line-height: 1.45; }
+
+    /* Sections */
+    section { padding: 56px 0; }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
+    .section-head h2 { font-size: clamp(1.6rem, 3.6vw, 2.2rem); font-weight: 700; }
+    .section-head p { color: var(--muted); max-width: 520px; }
+    .stack { display: grid; gap: 18px; }
+
+    /* Job cards */
+    .job { padding: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+    .job-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; }
+    .job h3 { font-size: 1.35rem; font-weight: 680; }
+    .meta { font: 13px/1.5 var(--mono); color: var(--muted); }
+    .role { margin-top: 4px; font-weight: 600; color: var(--muted); }
+    .job .summary { margin-top: 14px; max-width: 820px; }
+    .points { margin-top: 16px; list-style: none; display: grid; gap: 10px; }
+    .points li { position: relative; padding-left: 20px; color: var(--muted); }
+    .points li::before { content: ""; position: absolute; left: 2px; top: 0.72em; width: 6px; height: 6px; border-radius: 2px; background: var(--accent); opacity: 0.8; }
+    .points b { color: var(--text); font-weight: 600; }
+    .job-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 20px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; }
+    .tags li { padding: 3px 9px; border: 1px solid var(--line); border-radius: 999px; font: 12.5px/1.6 var(--mono); color: var(--muted); }
+    .link { font-weight: 600; font-size: 15px; white-space: nowrap; }
+    .earlier { padding: 22px 28px; border: 1px dashed var(--line); border-radius: var(--radius); color: var(--muted); }
+    .earlier b { color: var(--text); font-weight: 600; }
+
+    /* Games */
+    .games { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .game { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+    .shot { aspect-ratio: 9 / 16; max-height: 420px; width: 100%; object-fit: cover; object-position: center top; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+    .game-body { display: flex; flex-direction: column; gap: 10px; flex: 1; padding: 20px 20px 22px; }
+    .game-title { display: flex; align-items: center; gap: 12px; }
+    .game-title img { width: 44px; height: 44px; border-radius: 11px; }
+    .game h3 { font-size: 1.12rem; font-weight: 680; }
+    .game .genre { font: 12.5px/1.4 var(--mono); color: var(--muted); }
+    .game p { color: var(--muted); font-size: 15.5px; }
+    .game .link { margin-top: auto; padding-top: 6px; }
+    .aside { margin-top: 18px; color: var(--muted); font-size: 15.5px; }
+
+    /* Open source */
+    .feature { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; padding: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+    .feature h3 { font-size: 1.5rem; font-weight: 700; }
+    .feature .summary { margin-top: 12px; color: var(--muted); }
+    .numbers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
+    .numbers div { padding: 14px; border-radius: 10px; background: var(--surface-2); }
+    .numbers strong { display: block; font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .numbers span { display: block; margin-top: 2px; color: var(--muted); font-size: 13.5px; line-height: 1.4; }
+    .feature .actions { margin-top: 22px; }
+    pre { margin: 0; padding: 18px 20px; overflow: auto; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line); font: 13.5px/1.65 var(--mono); color: var(--text); tab-size: 4; }
+    .k { color: var(--accent); }
+    .s { color: #e6b673; }
+    .c { color: var(--faint); }
+    @media (prefers-color-scheme: light) { .s { color: #a3620c; } }
+    .repos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
+    .repo { display: flex; flex-direction: column; gap: 10px; padding: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+    .repo h3 { font-size: 1.08rem; font-weight: 680; }
+    .repo p { color: var(--muted); font-size: 15.5px; }
+    .repo .tags { margin-top: auto; padding-top: 4px; }
+    .repo .link { margin-top: 2px; }
+
+    /* Skills */
+    .skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .skill { padding: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+    .skill h3 { font: 600 13px/1.4 var(--mono); color: var(--muted); letter-spacing: 0.02em; text-transform: uppercase; }
+    .skill p { margin-top: 10px; }
+
+    /* Contact */
+    .contact { padding: 36px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+    .contact h2 { font-size: clamp(1.6rem, 3.6vw, 2.2rem); font-weight: 700; }
+    .contact p { margin-top: 12px; max-width: 640px; color: var(--muted); }
+    footer { padding: 36px 0 56px; color: var(--faint); font-size: 14px; }
+
+    @media (max-width: 900px) {
+      .games, .repos { grid-template-columns: 1fr 1fr; }
+      .feature { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      body { font-size: 16px; }
+      .nav ul { display: none; }
+      .hero { padding: 48px 0 16px; }
+      .facts { grid-template-columns: 1fr 1fr; margin-top: 40px; }
+      .fact { padding: 16px; }
+      section { padding: 40px 0; }
+      .section-head { display: block; }
+      .section-head p { margin-top: 8px; }
+      .job, .feature, .contact { padding: 20px; }
+      .earlier { padding: 18px 20px; }
+      .games, .repos, .skills { grid-template-columns: 1fr; }
+      .shot { max-height: 360px; }
+      .numbers { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-  <nav><div class="wrap"><a class="brand" href="#top">ILYA_SAKHNO</a><div class="links"><a href="#about">About</a><a href="#work">Work</a><a href="#stack">Stack</a><a href="#contact">Contact</a></div></div></nav>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <header id="top"><div class="wrap">
-    <div class="eyebrow">&gt; boot portfolio.exe</div>
-    <h1>GAME<br>DEVELOPER.</h1>
-    <p class="lead">I build rendering systems, performance-critical gameplay architecture and developer tools. Mostly Unity and C#, with no fear of going down to shaders, native code, memory layouts and assembly.</p>
-    <div class="actions"><a class="btn" href="#work">View selected work</a><a class="btn alt" href="mailto:www.sakhno23@gmail.com">Email me</a></div>
-  </div></header>
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <a class="name" href="#top">Ilya Sakhno</a>
+      <nav aria-label="Sections">
+        <ul>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#games">Games</a></li>
+          <li><a href="#code">Open source</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-  <section id="about"><div class="wrap"><div class="prompt">&gt; whoami</div><h2>Ilya Sakhno</h2><div class="grid">
-    <div class="card"><h3>Focus</h3><p>Graphics programming, custom URP rendering, optimization, node-based systems, compilers, virtual machines and tooling for game production.</p></div>
-    <div class="card"><h3>Approach</h3><p>I prefer explicit systems, measurable results and code that remains understandable after the clever part is finished.</p></div>
-  </div></div></section>
+  <main id="main">
+    <div class="hero" id="top">
+      <div class="wrap">
+        <p class="eyebrow">Senior Unity Developer · Gdańsk, Poland</p>
+        <h1>Ilya Sakhno</h1>
+        <p class="lead">I make Unity games for mobile, desktop and VR. Most of my work is gameplay and client-server code for online games, performance work on low-end devices, and tools for game designers.</p>
+        <p class="note">Looking for a full-time or B2B role: remote, hybrid, or on-site in Gdańsk. Authorized to work in Poland, no sponsorship needed.</p>
+        <div class="actions">
+          <a class="btn primary" href="mailto:g.rietmon@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            g.rietmon@gmail.com
+          </a>
+          <a class="btn" href="https://www.linkedin.com/in/rietmon/">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.83-1.8 3.4-1.8 3.63 0 4.24 2.1 4.24 4.85v6.45h-4v-5.7c0-1.36-.03-3.1-1.9-3.1-1.9 0-2.2 1.48-2.2 3v5.8h-4v-11Z"/></svg>
+            LinkedIn
+          </a>
+          <a class="btn" href="https://github.com/Rietmon">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+            GitHub
+          </a>
+        </div>
 
-  <section id="work"><div class="wrap"><div class="prompt">&gt; selected_work</div><h2>DamnScript</h2><div class="card">
-    <h3>High-performance scripting language for C# and Unity</h3>
-    <p>DamnScript is a stack-based scripting runtime with its own compiler, bytecode, virtual machine, JIT/AOT workflow, serialization and direct C# integration.</p>
-    <div class="stats"><div class="stat"><strong>8.9 µs</strong>C# call from script</div><div class="stat"><strong>13.8 µs</strong>compiled script load</div><div class="stat"><strong>~96x</strong>faster than Lua in C# calls</div></div>
-    <div class="actions"><a class="btn" href="https://github.com/Rietmon/DamnScript">Repository</a><a class="btn alt" href="https://github.com/Rietmon/DamnScript/blob/main/benchmarks.md">Benchmarks</a></div>
-    <div class="tags"><span class="tag">Compiler</span><span class="tag">Virtual Machine</span><span class="tag">Bytecode</span><span class="tag">Unity</span><span class="tag">C#</span></div>
-  </div></div></section>
+        <dl class="facts">
+          <div class="fact"><dt><strong>7+ years</strong></dt><dd><span>of commercial Unity work, since 2019</span></dd></div>
+          <div class="fact"><dt><strong>1M+ installs</strong></dt><dd><span>and 40K+ DAU on Legendale, a fully online game</span></dd></div>
+          <div class="fact"><dt><strong>19 → 33 FPS</strong></dt><dd><span>on budget Android phones in Legendale</span></dd></div>
+          <div class="fact"><dt><strong>0.9% → 0.4%</strong></dt><dd><span>crash rate after fixing GPU and memory crashes</span></dd></div>
+        </dl>
+      </div>
+    </div>
 
-  <section id="stack"><div class="wrap"><div class="prompt">&gt; technology_stack</div><h2>Tools and languages</h2><div class="stack"><span>Unity</span><span>C#</span><span>C</span><span>C++</span><span>Assembly</span><span>HLSL</span><span>Vulkan</span><span>OpenGL</span><span>URP</span><span>Burst</span><span>Jobs</span><span>ANTLR</span></div></div></section>
+    <section id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="work-title">Work</h2>
+          <p>Studios and products I've worked on, newest first.</p>
+        </div>
 
-  <section id="contact"><div class="wrap"><div class="prompt">&gt; establish_connection</div><h2>Contact</h2><p class="lead">For game development, rendering, optimization or systems programming work.</p><div class="actions"><a class="btn" href="mailto:www.sakhno23@gmail.com">www.sakhno23@gmail.com</a><a class="btn alt" href="https://github.com/Rietmon">GitHub</a></div></div></section>
+        <div class="stack">
+          <article class="job">
+            <div class="job-top">
+              <h3>Legendale</h3>
+              <span class="meta">Guli Games · Mar 2024 – Oct 2026</span>
+            </div>
+            <p class="role">Senior Unity Developer</p>
+            <p class="summary">A farming and adventure game for mobile where every player action goes to the server. 1M+ installs and 40K+ daily players on Google Play.</p>
+            <ul class="points">
+              <li><b>Performance.</b> Raised FPS from ~19 to 33 on budget Android phones (~3 GB RAM, entry-level Mali and Adreno GPUs): cut GC allocations, draw calls and overdraw, optimized shaders, moved heavy logic to Jobs and Burst.</li>
+              <li><b>Online features.</b> Developed features on both sides. On the client: gRPC and Protobuf over Best HTTP with optimistic updates, request batching, retries and reconnects. On the server: the feature logic in Go. Also leaderboards and Addressables content delivery.</li>
+              <li><b>Stability.</b> Fixed GPU driver crashes and out-of-memory issues on low-tier Android and older iPhones, cutting the crash rate from ~0.9% to ~0.4%. Reduced overheating with adaptive quality.</li>
+              <li><b>Gameplay and tools.</b> Built Crosslink, an in-game guide that walks the player to the resource they need across locations and windows, and 7 tools for designers, including a project validator and an autoplay bot.</li>
+              <li><b>Team.</b> Mentored two developers and reviewed core and performance-critical code. Wrote the team guidelines, ran 7 internal workshops, and brought AI coding agents (Claude Code, Codex, Gemini CLI over MCP) into our workflow.</li>
+            </ul>
+            <div class="job-foot">
+              <ul class="tags" aria-label="Technologies">
+                <li>Unity</li><li>C#</li><li>Jobs/Burst</li><li>URP</li><li>gRPC</li><li>Go</li><li>Addressables</li>
+              </ul>
+              <a class="link" href="https://play.google.com/store/apps/details?id=com.theguligames.landsofadventure">Legendale on Google Play ↗</a>
+            </div>
+          </article>
 
-  <footer><div class="wrap">SYSTEM STATUS: OPERATIONAL<br>© <span id="year"></span> Ilya Sakhno</div></footer>
-  <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+          <article class="job">
+            <div class="job-top">
+              <h3>VR wellness app</h3>
+              <span class="meta">GoE Wellness · Jan 2023 – Mar 2024</span>
+            </div>
+            <p class="role">Lead VR Developer</p>
+            <p class="summary">Guided relaxation sessions with 360° video for Meta Quest and HTC Vive. I took it from an empty project to an MVP in four months. Product details are under NDA.</p>
+            <ul class="points">
+              <li><b>Architecture.</b> Designed the client: VR UI on top of UGUI, a REST client-server core with accounts and progress, and an offline cache so most features work without a connection.</li>
+              <li><b>Video.</b> Wrote native C++ plugins and an FFmpeg-based HLS pipeline for 4K stereo 180° and 360° video, where Unity's VideoPlayer couldn't handle our format and quality.</li>
+              <li><b>Builds.</b> Built our own CI/CD on a self-hosted Linux agent. Releasing a build went from about an hour of manual work to five minutes of hands-on time.</li>
+              <li><b>Lead.</b> Led two mid-level Unity developers and worked directly with the founders on platforms, timelines and MVP scope.</li>
+            </ul>
+            <div class="job-foot">
+              <ul class="tags" aria-label="Technologies">
+                <li>Unity</li><li>C++</li><li>FFmpeg</li><li>Meta Quest</li><li>HTC Vive</li><li>CI/CD</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="job">
+            <div class="job-top">
+              <h3>Casual mobile games</h3>
+              <span class="meta">Amrita Studio · Nov 2020 – Jan 2023</span>
+            </div>
+            <p class="role">Unity Developer</p>
+            <p class="summary">Five life-sim games with mini-games and casino-style meta, including Emperor: Conquer your Queen (4.4★, 13K+ reviews).</p>
+            <ul class="points">
+              <li><b>Features.</b> Shipped features, live updates and mini-games (curling, archery, a board game) across all five games, and worked on Emperor from the start through launch.</li>
+              <li><b>Multiplayer.</b> Built the client side of real-time tournaments on the studio's Nakama-based layer.</li>
+              <li><b>LiveOps.</b> Created reusable modules for the studio's games and a content pipeline on Remote Config and Addressables, so events, A/B tests and hotfixes went out without a client release.</li>
+              <li><b>SDKs.</b> Integrated Firebase, AppsFlyer, AppLovin MAX, IronSource, Unity Ads and Unity IAP.</li>
+            </ul>
+            <div class="job-foot">
+              <ul class="tags" aria-label="Technologies">
+                <li>Unity</li><li>C#</li><li>Remote Config</li><li>Addressables</li><li>Nakama</li>
+              </ul>
+              <a class="link" href="https://play.google.com/store/apps/details?id=com.amrita.emperor">Emperor on Google Play ↗</a>
+            </div>
+          </article>
+
+          <p class="earlier"><b>Earlier, 2019 – 2020.</b> At IGStudio I moved a drawing app's rendering from CPU to GPU (up to 4× faster) and migrated projects from Unity 4 and 5 to 2017/2018. At Alternative Visual I prototyped game mechanics; one prototype went into full production.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="games" aria-labelledby="games-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="games-title">My games</h2>
+          <p>Three games I made on my own under the Patix Games name, with AI coding agents writing most of the code. I use them to try out tooling and pipelines.</p>
+        </div>
+
+        <div class="games">
+          <article class="game">
+            <img class="shot" src="assets/car-sort-jam.jpg" width="480" height="853" loading="lazy" alt="Car Sort Jam: a parking lot full of colored cars and a crowd of passengers waiting to board">
+            <div class="game-body">
+              <div class="game-title">
+                <img src="assets/car-sort-jam-icon.webp" width="44" height="44" loading="lazy" alt="">
+                <div><h3>Car Sort Jam</h3><p class="genre">Puzzle · Android</p></div>
+              </div>
+              <p>Color-sort parking puzzle with 300+ levels. The levels come from my own pipeline: a pattern-based generator, a solver, and four bot player profiles tuned against real player analytics.</p>
+              <a class="link" href="https://play.google.com/store/apps/details?id=com.PatixGames.CarSortJam">Google Play ↗</a>
+            </div>
+          </article>
+
+          <article class="game">
+            <img class="shot" src="assets/mosaicrisp.jpg" width="480" height="853" loading="lazy" alt="Mosaicrisp: a pixel-art donut made of glossy cubes being eaten by a swarm of beads">
+            <div class="game-body">
+              <div class="game-title">
+                <img src="assets/mosaicrisp-icon.png" width="44" height="44" loading="lazy" alt="">
+                <div><h3>Mosaicrisp</h3><p class="genre">ASMR puzzle · Android</p></div>
+              </div>
+              <p>Pixel puzzle where chocolate, glass, honey and marble each sound different. The sounds are procedural, and every level is checked by a solver.</p>
+              <a class="link" href="https://play.google.com/store/apps/details?id=com.PatixGames.Mosaicrisp">Google Play ↗</a>
+            </div>
+          </article>
+
+          <article class="game">
+            <img class="shot" src="assets/clouds-on-payroll.webp" width="480" height="853" loading="lazy" alt="Clouds on Payroll: a pixel-art weather factory staffed by cloud workers">
+            <div class="game-body">
+              <div class="game-title">
+                <img src="assets/clouds-on-payroll-icon.webp" width="44" height="44" loading="lazy" alt="">
+                <div><h3>Clouds on Payroll</h3><p class="genre">Idle tycoon · Android</p></div>
+              </div>
+              <p>Pixel-art idle tycoon about a weather factory run by clouds: departments, upgrades, and a crew of slightly chaotic workers.</p>
+              <a class="link" href="https://play.google.com/store/apps/details?id=com.PatixGames.CloudsonPayroll">Google Play ↗</a>
+            </div>
+          </article>
+        </div>
+        <p class="aside">All three use AdMob with UMP consent, Unity IAP and Firebase, with an age gate that changes ad and purchase rules for younger players.</p>
+      </div>
+    </section>
+
+    <section id="code" aria-labelledby="code-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="code-title">Open source</h2>
+          <p>Things I've written outside of work. DamnScript and the C prototype are all my own code.</p>
+        </div>
+
+        <article class="feature">
+          <div>
+            <h3>DamnScript</h3>
+            <p class="summary">A scripting language for game logic in Unity and .NET. Scripts compile to bytecode and run on a stack-based VM with pseudo-threads, async calls into C#, and saving and loading of execution state.</p>
+            <div class="numbers">
+              <div><strong>8.9 µs</strong><span>to call C# from a script</span></div>
+              <div><strong>~96×</strong><span>faster than Lua at calling C#</span></div>
+              <div><strong>38 ★</strong><span>on GitHub</span></div>
+            </div>
+            <div class="actions">
+              <a class="btn" href="https://github.com/Rietmon/DamnScript">Repository</a>
+              <a class="btn" href="https://github.com/Rietmon/DamnScript/blob/main/benchmarks.md">Benchmarks</a>
+              <a class="btn" href="https://www.reddit.com/r/csharp/comments/1jyv3oo/too_smart_for_my_own_good_writing_a_virtual/">Write-up on Reddit</a>
+            </div>
+          </div>
+          <pre aria-label="DamnScript example"><code><span class="k">region</span> Main {
+    GoToWaypointAsync(GetActor(), <span class="s">"Way1"</span>);
+    PlaySound(<span class="s">"OnWaypoint1"</span>);
+    GoToWaypoint(GetActor(), <span class="s">"Way2"</span>);
+    Die();
+
+    <span class="k">if</span> (IsDead(GetActor())) {
+        Print(<span class="s">"Actor is dead"</span>);
+    }
+}
+
+<span class="c">// C# side</span>
+ScriptEngine.RegisterNativeMethod(Print);
+<span class="k">var</span> data = ScriptEngine.LoadScript(stream, <span class="s">"Test1"</span>);
+ScriptEngine.RunThread(data, <span class="s">"Main"</span>);</code></pre>
+        </article>
+
+        <div class="repos">
+          <article class="repo">
+            <h3>FirstPersonShooter</h3>
+            <p>An FPS prototype in plain C with no dependencies besides a math library: its own Win32 window and WGL context, hand-loaded OpenGL functions, an OBJ loader, shaders and materials, and render-to-texture.</p>
+            <ul class="tags" aria-label="Technologies"><li>C</li><li>OpenGL</li><li>Win32</li></ul>
+            <a class="link" href="https://github.com/Rietmon/FirstPersonShooter">Repository ↗</a>
+          </article>
+          <article class="repo">
+            <h3>DamnVoxel</h3>
+            <p>A browser voxel editor I built with AI coding agents, because the existing ones didn't do what I needed. Lossless MagicaVoxel .vox files, path-traced rendering, sculpting, glTF/OBJ/STL export, works offline.</p>
+            <ul class="tags" aria-label="Technologies"><li>TypeScript</li><li>WebGL2</li><li>Svelte</li></ul>
+            <a class="link" href="https://github.com/Rietmon/DamnVoxel">Repository ↗</a>
+          </article>
+          <article class="repo">
+            <h3>Renumbra</h3>
+            <p>Got the open-source HPL1 engine behind Penumbra: Overture building and running again on a modern setup: build system, debugging, fixes.</p>
+            <ul class="tags" aria-label="Technologies"><li>C++</li><li>HPL1</li></ul>
+            <a class="link" href="https://github.com/Rietmon/Renumbra">Repository ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="skills-title">Skills</h2>
+        </div>
+        <div class="skills">
+          <div class="skill">
+            <h3>Unity and C#</h3>
+            <p>Unity 2019 – Unity 6, C#, .NET, Addressables, UniTask, Zenject, IL2CPP, Jobs, Burst, data-oriented design, UGUI, Editor tooling</p>
+          </div>
+          <div class="skill">
+            <h3>Performance and graphics</h3>
+            <p>Unity Profiler, Frame Debugger, Memory Profiler, RenderDoc, CPU/GPU profiling, memory and GC optimization, URP, HLSL, custom render passes</p>
+          </div>
+          <div class="skill">
+            <h3>Networking and backend</h3>
+            <p>REST, gRPC, Protobuf, Best HTTP, Go, Firebase, Remote Config, LiveOps</p>
+          </div>
+          <div class="skill">
+            <h3>Platforms and delivery</h3>
+            <p>Android, iOS, Windows, Linux, WebGL, Meta Quest, HTC Vive · C++, FFmpeg, Git, CI/CD, automated testing</p>
+          </div>
+          <div class="skill">
+            <h3>Mobile SDKs</h3>
+            <p>Firebase, AppsFlyer, AdMob, AppLovin MAX, IronSource, Unity Ads, Unity IAP, A/B testing</p>
+          </div>
+          <div class="skill">
+            <h3>Team and tools</h3>
+            <p>Code review, mentoring, Scrum and Kanban, Jira, Confluence · Claude Code, Codex, Gemini CLI, MCP</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="contact">
+          <h2 id="contact-title">Get in touch</h2>
+          <p>The fastest way to reach me is email. I reply in English or Russian.</p>
+          <div class="actions">
+            <a class="btn primary" href="mailto:g.rietmon@gmail.com">g.rietmon@gmail.com</a>
+            <a class="btn" href="https://www.linkedin.com/in/rietmon/">LinkedIn</a>
+            <a class="btn" href="https://github.com/Rietmon">GitHub</a>
+            <a class="btn" href="https://t.me/Rietmon">Telegram</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© 2026 Ilya Sakhno</div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('nav');
+    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  </script>
 </body>
 </html>
